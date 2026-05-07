@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Monthsary ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ffccd5, #ff8fab);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      font-size: 1.3rem;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      object-fit: cover;
+      height: 180px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .letter-btn {
+      margin-top: 25px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: #ff4d6d;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .letter-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .letter {
+      display: none;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 20px;
+      line-height: 1.8;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart {
+      font-size: 3rem;
+      margin-top: 20px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <h1>Happy Monthsary ❤️</h1>
+
+      <div class="countdown" id="countdown"></div>
+
+      <p>
+        Every moment with you is special.<br>
+        Thank you for all the love, memories, and happiness.
+      </p>
+
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200&auto=format&fit=crop" alt="Memory 1">
+
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200&auto=format&fit=crop" alt="Memory 2">
+
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop" alt="Memory 3">
+
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="Memory 4">
+      </div>
+
+      <button class="letter-btn" onclick="openLetter()">
+        Open My Letter 💌
+      </button>
+
+      <div class="letter" id="letter">
+        Hi Love ❤️<br><br>
+
+        Happy Monthsary! Thank you for always staying by my side.
+        I appreciate every smile, every conversation, and every memory we create together.
+        You make my days brighter and my heart happier.
+        <br><br>
+        I hope we continue growing together and making more unforgettable moments.
+        <br><br>
+        I love you so much ❤️
+      </div>
+
+      <div class="heart">❤️</div>
+
+      <audio autoplay loop controls style="margin-top:20px; width:100%; border-radius:10px;">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      </audio>
+
+    </div>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById('letter').style.display = 'block';
+    }
+
+    // Countdown Timer
+    const targetDate = new Date('2026-06-07T00:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('countdown').innerHTML =
+        `Next Monthsary in ${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
